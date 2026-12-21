@@ -2,9 +2,58 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="CubaGo">
+<meta name="application-name" content="CubaGo">
+<meta name="format-detection" content="telephone=no">
+<script>
+/* PWA: registra el service worker y guarda el aviso de instalación */
+(function(){
+var ya=function(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true};
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+var btn=null;
+function css(){var st=document.createElement('style');st.textContent='#pwaInst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;border:1.5px solid rgba(170,200,255,.35);border-radius:12px;background:#1a3f8c;color:#fff;font:700 15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.55),0 10px 18px -6px rgba(0,0,0,.7);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#pwaInst:active{transform:translateX(-50%) translateY(3px);box-shadow:none}#pwaInst svg{width:20px;height:20px}#pwaTip{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:398px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#0b1530;border:1.5px solid rgba(170,200,255,.3);color:#fff;font:14px/1.4 -apple-system,Arial,sans-serif;text-align:center}';document.head.appendChild(st)}
+function mostrar(){
+  if(btn||ya()||!document.body)return;
+  css();
+  btn=document.createElement('button');btn.id='pwaInst';btn.type='button';
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Instalar app';
+  btn.addEventListener('click',function(){
+    var e=window.__pwaPrompt;
+    if(e){e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted')quitar();window.__pwaPrompt=null}).catch(function(){})}
+    else if(ios){
+      var t=document.getElementById('pwaTip');
+      if(t){t.remove();return}
+      t=document.createElement('div');t.id='pwaTip';
+      t.innerHTML='Toca <b>Compartir</b> (el cuadro con la flecha) y luego <b>«Añadir a pantalla de inicio»</b>.';
+      t.addEventListener('click',function(){t.remove()});document.body.appendChild(t);
+    }
+  });
+  document.body.appendChild(btn);
+}
+function quitar(){if(btn){btn.remove();btn=null}var t=document.getElementById('pwaTip');if(t)t.remove()}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;if(document.body)mostrar();else document.addEventListener('DOMContentLoaded',mostrar)});
+window.addEventListener('appinstalled',function(){window.__pwaPrompt=null;quitar()});
+if(ios&&!ya()){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mostrar);else mostrar()}
+/* Las pantallas internas reemplazan la página: se quita el botón al entrar */
+window.__pwaQuitaBtn=quitar;
+})();
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}}catch(e){}
+/* Las pantallas internas (Dueño, Gestor, Cliente) reemplazan la página; esto les pasa también el manifest y los iconos */
+window.__pwaHead='<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="CubaGo"><meta name="theme-color" content="#050b1c">';
+window.__pwaInyecta=function(t){return t.replace(/<head[^>]*>/i,function(m){return m+window.__pwaHead})};
+</script>
+
 <link rel="preconnect" href="https://skfpldivslmkdnpazfei.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#050b1c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 <title>Iniciar sesión</title>
@@ -191,14 +240,14 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;p
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Dueño de cuenta</title>
 <style>
 :root{--bg:#050b1c;--text:#fff;--ink-soft:rgba(255,255,255,.60);--green:#7ea3ff;--key:rgba(24,30,52,.90);--p-top:#030816;--p-bot:#060e22;--g-ac-top:#34499a;--g-ac-bot:#263a7a;--g-acp-top:#1a3f8c;--g-acp-bot:#204a9f;--w-top:rgba(0,0,0,.55);--w-bot:rgba(150,180,255,.04);--g-hair:rgba(0,0,0,.55);--g-drop:rgba(0,0,0,.55);--g-insh:rgba(0,0,0,.55);--g-edge:rgba(150,180,255,.40) rgba(150,180,255,.13) rgba(150,180,255,.09) rgba(150,180,255,.24);--g-edge-sunk:rgba(0,0,0,.45) rgba(150,180,255,.16) rgba(150,180,255,.24) rgba(0,0,0,.35);--ok:#7ea3ff;--pos:#3FC3A3;--warn:#E0A23A;--bad:#F0786F;--h:46px;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
 @media (max-height:719px){:root{--h:42px}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0 auto;max-width:430px;min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;max-width:430px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input,textarea{font-family:inherit}
 h1,h2{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 h1{font-size:22px}
@@ -260,7 +309,7 @@ body:has(.ov:not([hidden])) .addbar .key.primary:not(:active){background:var(--k
 /* ventana */
 .ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,22,.78)}
 .ov[hidden]{display:none}
-.sheet{width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px #000;animation:sheetIn .18s ease-out}
+.sheet{width:100%;max-width:430px;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px #000;animation:sheetIn .18s ease-out}
 
 /* tema Unión Europea: anillo de estrellas discreto sobre azul oscuro */
 :root{--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23f5c518' fill-opacity='.20' d='M60.0 10.5L61.8 15.5L67.1 15.7L62.9 19.0L64.4 24.1L60.0 21.1L55.6 24.1L57.1 19.0L52.9 15.7L58.2 15.5ZM81.0 16.1L82.8 21.1L88.1 21.3L83.9 24.6L85.4 29.7L81.0 26.7L76.6 29.7L78.1 24.6L73.9 21.3L79.2 21.1ZM96.4 31.5L98.2 36.5L103.5 36.7L99.3 40.0L100.8 45.1L96.4 42.1L92.0 45.1L93.4 40.0L89.2 36.7L94.6 36.5ZM102.0 52.5L103.8 57.5L109.1 57.7L104.9 61.0L106.4 66.1L102.0 63.1L97.6 66.1L99.1 61.0L94.9 57.7L100.2 57.5ZM96.4 73.5L98.2 78.5L103.5 78.7L99.3 82.0L100.8 87.1L96.4 84.1L92.0 87.1L93.4 82.0L89.2 78.7L94.6 78.5ZM81.0 88.9L82.8 93.9L88.1 94.1L83.9 97.3L85.4 102.4L81.0 99.5L76.6 102.4L78.1 97.3L73.9 94.1L79.2 93.9ZM60.0 94.5L61.8 99.5L67.1 99.7L62.9 103.0L64.4 108.1L60.0 105.1L55.6 108.1L57.1 103.0L52.9 99.7L58.2 99.5ZM39.0 88.9L40.8 93.9L46.1 94.1L41.9 97.3L43.4 102.4L39.0 99.5L34.6 102.4L36.1 97.3L31.9 94.1L37.2 93.9ZM23.6 73.5L25.4 78.5L30.8 78.7L26.6 82.0L28.0 87.1L23.6 84.1L19.2 87.1L20.7 82.0L16.5 78.7L21.8 78.5ZM18.0 52.5L19.8 57.5L25.1 57.7L20.9 61.0L22.4 66.1L18.0 63.1L13.6 66.1L15.1 61.0L10.9 57.7L16.2 57.5ZM23.6 31.5L25.4 36.5L30.8 36.7L26.6 40.0L28.0 45.1L23.6 42.1L19.2 45.1L20.7 40.0L16.5 36.7L21.8 36.5ZM39.0 16.1L40.8 21.1L46.1 21.3L41.9 24.6L43.4 29.7L39.0 26.7L34.6 29.7L36.1 24.6L31.9 21.3L37.2 21.1Z'/%3E%3C/svg%3E")}
@@ -2411,6 +2460,12 @@ function posMenu(){
   m.style.left=l+'px';m.style.top=t+'px';
 }
 function cerrarMenu(){menuId=null;menuBtn=null;menuMode='st';$('#menu').hidden=true;$('#menu').style.width=''}
+function setEstado(c,k){
+  c.e=k;c.u=Date.now();guardar();cerrarMenu();
+  var tbs=[].filter.call(document.querySelectorAll('[data-tog]'),function(z){return z.getAttribute('data-tog')===c.id});
+  if(tbs.length){tbs.forEach(function(z){z.classList.toggle('on',c.e==='disp');z.setAttribute('aria-checked',c.e==='disp')});setTimeout(render,400)}else render();
+  toast(c.e==='disp'?'Cuenta activada':'Cuenta desactivada');
+}
 function abrirMenu(id,btn){
   if(menuId===id){cerrarMenu();return}
   var c=buscar(id);if(!c)return;
@@ -2630,7 +2685,7 @@ $('#lista').addEventListener('click',function(ev){
   var tgb=ev.target.closest('[data-tog]');
   if(tgb){var tid=tgb.getAttribute('data-tog'),tcc=buscar(tid);if(!tcc)return;
     if(menuId===tid&&!$('#menu').hidden){cerrarMenu();return}
-    menuId=tid;menuBtn=tgb;menuMode='tg';var tmn=$('#menu');tmn.style.width='';tmn.innerHTML=menuConf(tcc,tcc.e==='disp'?'nodisp':'disp');tmn.hidden=false;posMenu();return}
+    setEstado(tcc,tcc.e==='disp'?'nodisp':'disp');return}
   var m=ev.target.closest('[data-menu]');
   if(m){abrirMenu(m.getAttribute('data-menu'),m);return}
   var b=ev.target.closest('[data-price]');
@@ -3285,7 +3340,7 @@ function balHTML(){
   var h=sec('Ha llegado a mis tarjetas',(shown.length?shown.map(function(m){var e=ent[m];return '<div class="brow"><span class="nm">'+esc(e.nm)+' <small>\u00b7 '+e.n+(e.n===1?' remesa':' remesas')+'</small>'+'</span><b class="pos">+'+cm(e.v)+'<span class="cu">'+esc(e.m)+'</span></b></div>'}).join(''):'<div class="cap" style="margin:0">A\u00fan no hay remesas confirmadas.</div>')+'<div class="cap" style="margin:8px 0 0">'+ops.length+(ops.length===1?' remesa confirmada':' remesas confirmadas')+(!balEx.ent&&ms.length>3?' \u00b7 +'+(ms.length-3)+' cuentas m\u00e1s':'')+'</div>','ent');
   var gk=Object.keys(gs).filter(function(g){return gs[g][balCur]>.004}).sort(function(a,b){return gs[b][balCur]-gs[a][balCur]});
   /* todos los gestores (con o sin deuda en esta moneda): contraído = los 3 primeros, expandido = todos */
-  var gAllS={};Object.keys(gs).forEach(function(g){if(gs[g][balCur]>.004)gAllS[g]=1});
+  var gAllS={};gesMan.forEach(function(m){gAllS[m.u]=1});Object.keys(gs).forEach(function(g){if(gs[g][balCur]>.004)gAllS[g]=1});
   var gAll=Object.keys(gAllS).sort(function(a,b){var d=((gs[b]&&gs[b][balCur])||0)-((gs[a]&&gs[a][balCur])||0);return d?(d>0?1:-1):a.localeCompare(b,'es')}),gshow=balEx.deb?gAll:gAll.slice(0,3);
   var bf={};Object.keys(gl).forEach(function(g){var f=gl[g].filter(function(x){return pagoDe(x.o).cur===balCur});if(f.length)bf[g]=f});
   var anyDeuda=Object.keys(gs).some(function(g){return CU.some(function(k){return gs[g][k]>.004})});
@@ -3494,14 +3549,9 @@ $('#menu').addEventListener('click',function(ev){
   if(b.hasAttribute('data-me')){
     var k=b.getAttribute('data-me');
     if(c.e===k){cerrarMenu();toast(k==='disp'?'Ya est\u00e1 activada':'Ya est\u00e1 desactivada');return}
-    $('#menu').innerHTML=menuConf(c,k);posMenu();return;
+    setEstado(c,k);return;
   }
-  if(b.hasAttribute('data-mok')){
-    c.e=b.getAttribute('data-mok');c.u=Date.now();guardar();cerrarMenu();
-    var tbs=[].filter.call(document.querySelectorAll('[data-tog]'),function(z){return z.getAttribute('data-tog')===c.id});
-    if(tbs.length){tbs.forEach(function(z){z.classList.toggle('on',c.e==='disp');z.setAttribute('aria-checked',c.e==='disp')});setTimeout(render,400)}else render();
-    toast(c.e==='disp'?'Cuenta activada':'Cuenta desactivada');
-  }
+  if(b.hasAttribute('data-mok')){setEstado(c,b.getAttribute('data-mok'))}
 });
 document.addEventListener('click',function(ev){if(menuId&&!ev.target.closest('#menu')&&!ev.target.closest('[data-menu]')&&!ev.target.closest('[data-tog]')&&!ev.target.closest('[data-nota]'))cerrarMenu()});
 window.addEventListener('scroll',cerrarMenu,true);
@@ -3707,7 +3757,7 @@ function doBack(ov){
   if(ov){var x=ov.querySelector('.x');if(x)x.click();else ov.hidden=true}
   else{var b=document.getElementById('bBack');if(b)b.click()}
 }
-var T=null;
+var T=null,DROID=/Android/i.test(navigator.userAgent);
 document.addEventListener('touchstart',function(e){
   if(e.touches.length!==1){T=null;return}
   if(lastAn){try{lastAn.cancel()}catch(x){}lastAn=null}
@@ -3752,7 +3802,7 @@ document.addEventListener('touchmove',function(e){
     var v=(t.clientX-T.lx)/Math.max(1,now-T.lt);T.vx=T.vx*.6+v*.4;T.lx=t.clientX;T.lt=now;T.hdx=dx*.92;
     T.hel.style.transform='translate3d('+T.hdx+'px,0,0)';
     if(T.ov)T.ov.style.opacity=String(1-Math.min(.5,Math.abs(dx)/window.innerWidth));
-  }else if(T.lock==='v')stretch(t.clientY);
+  }else if(T.lock==='v'&&!DROID)stretch(t.clientY);
 },{passive:true});
 function endT(){
   var s=T;T=null;if(!s)return;
@@ -3819,7 +3869,7 @@ el.addEventListener('click',function(e){if(mv){e.stopImmediatePropagation();e.pr
 </body>
 </html>
 </script>
-<script type="text/plain" id="gdcApp"><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script type="text/plain" id="gdcApp"><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover, interactive-widget=resizes-content"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Gestor de cuenta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3827,7 +3877,7 @@ el.addEventListener('click',function(e){if(mv){e.stopImmediatePropagation();e.pr
 @media (max-height:719px){:root{--h:42px}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0 auto;max-width:430px;min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;max-width:430px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input,textarea{font-family:inherit}
 h1,h2{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 h1{font-size:22px}
@@ -3889,7 +3939,7 @@ body:has(.ov:not([hidden])) .addbar .key.primary:not(:active){background:var(--k
 /* ventana */
 .ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,22,.78)}
 .ov[hidden]{display:none}
-.sheet{width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px #000;animation:sheetIn .18s ease-out}
+.sheet{width:100%;max-width:430px;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px #000;animation:sheetIn .18s ease-out}
 
 /* tema Unión Europea: anillo de estrellas discreto sobre azul oscuro */
 :root{--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23f5c518' fill-opacity='.20' d='M60.0 10.5L61.8 15.5L67.1 15.7L62.9 19.0L64.4 24.1L60.0 21.1L55.6 24.1L57.1 19.0L52.9 15.7L58.2 15.5ZM81.0 16.1L82.8 21.1L88.1 21.3L83.9 24.6L85.4 29.7L81.0 26.7L76.6 29.7L78.1 24.6L73.9 21.3L79.2 21.1ZM96.4 31.5L98.2 36.5L103.5 36.7L99.3 40.0L100.8 45.1L96.4 42.1L92.0 45.1L93.4 40.0L89.2 36.7L94.6 36.5ZM102.0 52.5L103.8 57.5L109.1 57.7L104.9 61.0L106.4 66.1L102.0 63.1L97.6 66.1L99.1 61.0L94.9 57.7L100.2 57.5ZM96.4 73.5L98.2 78.5L103.5 78.7L99.3 82.0L100.8 87.1L96.4 84.1L92.0 87.1L93.4 82.0L89.2 78.7L94.6 78.5ZM81.0 88.9L82.8 93.9L88.1 94.1L83.9 97.3L85.4 102.4L81.0 99.5L76.6 102.4L78.1 97.3L73.9 94.1L79.2 93.9ZM60.0 94.5L61.8 99.5L67.1 99.7L62.9 103.0L64.4 108.1L60.0 105.1L55.6 108.1L57.1 103.0L52.9 99.7L58.2 99.5ZM39.0 88.9L40.8 93.9L46.1 94.1L41.9 97.3L43.4 102.4L39.0 99.5L34.6 102.4L36.1 97.3L31.9 94.1L37.2 93.9ZM23.6 73.5L25.4 78.5L30.8 78.7L26.6 82.0L28.0 87.1L23.6 84.1L19.2 87.1L20.7 82.0L16.5 78.7L21.8 78.5ZM18.0 52.5L19.8 57.5L25.1 57.7L20.9 61.0L22.4 66.1L18.0 63.1L13.6 66.1L15.1 61.0L10.9 57.7L16.2 57.5ZM23.6 31.5L25.4 36.5L30.8 36.7L26.6 40.0L28.0 45.1L23.6 42.1L19.2 45.1L20.7 40.0L16.5 36.7L21.8 36.5ZM39.0 16.1L40.8 21.1L46.1 21.3L41.9 24.6L43.4 29.7L39.0 26.7L34.6 29.7L36.1 24.6L31.9 21.3L37.2 21.1Z'/%3E%3C/svg%3E")}
@@ -4931,7 +4981,7 @@ body{padding-top:20px;padding-left:max(16px,env(safe-area-inset-left,0px));paddi
 .person{display:block;width:100%;height:100%}
 .brow .nm .fl{display:inline-block;width:26px;height:19px;vertical-align:-4px;margin-right:6px}
 #lista .row .sub2 .num{font-size:12.5px}
-.gcr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.gcr input{min-width:0;padding:0 6px;text-align:center}.gcr input:disabled{opacity:.6}.gcc{margin:4px 0 0}
+.gcr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.gcr input{min-width:0;padding:0 6px;text-align:center}.gcr input:disabled{opacity:.6}.gcc{margin:4px 0 0}.xrb{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:700}.xrb input{width:120px;min-width:0;height:var(--h);padding:0 8px;text-align:center;font-family:var(--mono);font-weight:800;font-size:17px}
 .body>.tabs{margin-top:10px}#hTasas>.tabs{margin-bottom:10px}
 .rcopy{width:100%;height:34px;margin-top:8px;font-size:13px}.ficha{display:block;width:100%;margin-top:10px;border-radius:10px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 /* ventana de la nota: igual que la interfaz principal */
@@ -5038,15 +5088,17 @@ function dbFail(e){try{console.error(e)}catch(x){}toast(dbMsg(e))}
 const ms=t=>t?Date.parse(t):0;
 const uid4=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return 'k'+Date.now().toString(36)+Math.random().toString(16).slice(2)};
 const CURM={EUR:{fl:'eu',t:'#15337f'},BRL:{fl:'br',t:'#0d6a47'},USD:{fl:'us',t:'#1b3a78'}};
-let S={ready:false,uid:'',email:'',me:{},accounts:[],sends:[],subs:[],owedMe:[],iOwe:[],pays:[],aw:[],cpOut:[],cpIn:[],unread:{},newN:[],trusted:false,high:false,vib:true,snd:true,notif:true,photo:'',prefsOK:false,codes:[],maxUsd:1500,maxDepth:3};
-let pcs={},view='cuentas',estado='todas',tipo='',acc=null,hf='todas',comp=false,big=false,q=null,paud='cli',pinfo=false,gdet=false,closing='',stack=[],busy=false;
+let S={ready:false,uid:'',email:'',me:{},accounts:[],sends:[],subs:[],owedMe:[],iOwe:[],pays:[],aw:[],cpOut:[],cpIn:[],unread:{},newN:[],trusted:false,high:false,vib:true,snd:true,notif:true,photo:'',prefsOK:false,paused:{},pausOK:false,codes:[],maxUsd:1500,maxDepth:3};
+let pcs={},ccs={},cv={},view='cuentas',estado='todas',tipo='',acc=null,hf='todas',comp=false,big=false,q=null,paud='cli',pinfo=false,gdet=false,closing='',stack=[],busy=false;
 let offAsk={id:'',t:0};
+S.xrMan='';try{S.xrMan=localStorage.getItem('gx_rate')||''}catch(e){}
+
 const DB={urls:{},rates:{},known:new Set()};
 
 /* ---------- carga: todo sale de la base ---------- */
 DB.load=async function(){
  const uid=S.uid,opt=(p,d)=>Promise.resolve(p).then(r=>r.error?d:(r.data||d),()=>d);
- const [prof,accs,ops,rcp,trust,sett,branch,debts,pays,aw,cpo,cpi,nts,mods,prs,plat,prefs]=await Promise.all([
+ const [prof,accs,ops,rcp,trust,sett,branch,debts,pays,aw,cpo,cpi,nts,mods,prs,plat,prefs,paus]=await Promise.all([
   dbSel(sb.from('profiles').select('*').eq('id',uid)),
   dbRpc('worker_list_accounts'),
   dbSel(sb.from('operations').select('id,account_id,worker_id,client_id,origin,external_ref,received_amount,received_currency,sender_name,status,payment_currency,payable_amount,payable_currency,price_cup,created_at,confirmed_at,delivered_at,modality_id,receiver_id,receiver_amount').is('discarded_at',null).order('created_at',{ascending:false}).limit(500)),
@@ -5063,7 +5115,8 @@ DB.load=async function(){
   opt(sb.from('delivery_modalities').select('id,code,name,payout_currency,is_physical,requires_card'),[]),
   opt(sb.from('operation_pairs').select('operation_id,payer_id,payee_id,currency,amount'),[]),
   opt(sb.from('platform_settings').select('max_usd_per_operation,max_chain_depth').limit(1),[]),
-  opt(sb.from('worker_account_prefs').select('account_id,pinned,note').eq('worker_id',uid),null)
+  opt(sb.from('worker_account_prefs').select('account_id,pinned,note').eq('worker_id',uid),null),
+  opt(sb.from('worker_account_pauses').select('account_id').eq('worker_id',uid),null)
  ]);
  const me=prof[0];if(!me||me.role!=='worker'||!me.is_active)throw new Error('role');
  S.me=me;
@@ -5075,6 +5128,7 @@ DB.load=async function(){
  await Promise.all(direct.filter(s=>!(s.id in DB.rates)).slice(0,30).map(s=>dbRpc('get_worker_rating',{p_worker:s.id}).then(r=>{DB.rates[s.id]=r&&r.displayed_average!=null?+r.displayed_average:0}).catch(()=>{DB.rates[s.id]=0})));
  S.subs.forEach(s=>s.avg=DB.rates[s.id]||0);
  S.aw=aw;S.cpOut=cpo;S.cpIn=cpi;
+ S.pausOK=Array.isArray(paus);S.paused={};(paus||[]).forEach(p=>S.paused[p.account_id]=1);
  S.prefsOK=Array.isArray(prefs);const pf={};(prefs||[]).forEach(p=>pf[p.account_id]=p);
  S.accounts=(accs||[]).map(a=>({id:a.account_id,type:a.type||'',pub:a.account_number||'',holder:a.holder_name||'',cc:String(a.country_code||'').toLowerCase(),pay:Array.isArray(a.pay_currencies)?a.pay_currencies:[],cur:a.received_currency,cross:!!a.cross_owner,on:a.availability?a.availability==='available':true,op:a.owner_prices||{},mine:Array.isArray(a.my_prices)?a.my_prices:[],pin:!!(pf[a.account_id]&&pf[a.account_id].pinned),note:(pf[a.account_id]&&pf[a.account_id].note)||'',shared:direct.length>0&&direct.every(s=>aw.some(r=>r.account_id===a.account_id&&r.worker_id===s.id))}));
  const mm={};mods.forEach(m=>mm[m.id]=m);const pr={};prs.forEach(p=>(pr[p.operation_id]=pr[p.operation_id]||[]).push(p));
@@ -5130,6 +5184,22 @@ const done_=s=>s.st==='entregado';
 const unreadN=l=>l.filter(s=>S.unread[s.id]).length;
 const pcur=a=>{const p=a.pay||[];return pcs[a.id]&&p.includes(pcs[a.id])?pcs[a.id]:(p.includes('CUP')?'CUP':(p[0]||'CUP'))};
 const pk=c=>'price_'+c.toLowerCase();
+const ccu=a=>ccs[a.id]||pcur(a);
+const xrate=()=>{const m=num(S.xrMan);return m>0?m:null};
+const conv=(v,f,t)=>{if(v==null||isNaN(v))return null;if(f===t)return v;const u=c=>c==='CUP'?'CUP':'USD';if(u(f)===u(t))return v;const x=xrate();if(!x)return null;return u(f)==='CUP'?v/x:v*x};
+const fx=(n,c)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:c==='CUP'?2:4,useGrouping:'always'});
+function calcRes(dc,v,cu,cc){
+ if(!(v>0))return{h:'Escribe lo que das al cliente para calcular',bad:false};
+ const m=conv(v,cc,cu);
+ if(m==null)return{h:'Escribe la tasa de arriba para calcular',bad:false};
+ const g=dc-m,gc=conv(Math.abs(g),cu,cc),ap=gc!=null&&cc!==cu?' (≈ '+fx(gc,cc)+' '+cc+')':'';
+ return g>=0?{h:'Tu ganancia: <b>'+fx(g,cu)+'</b> '+cu+' por unidad'+ap,bad:false}:{h:'Pierdes <b>'+fx(-g,cu)+'</b> '+cu+' por unidad'+ap,bad:true};
+}
+function calcUpdate(el){
+ const dc=+el.dataset.dc,r=calcRes(dc,num(el.value),el.dataset.dcc,el.dataset.cur),c=document.getElementById('m-'+el.id.slice(2));
+ cv[el.id]=el.value;el.classList.toggle('bad',r.bad);
+ if(c){c.classList.toggle('bad',r.bad);c.innerHTML=r.h}
+}
 function baseRanges(a,cu){cu=cu||pcur(a);const k=cu.toLowerCase();
  const inn=S.cpIn.filter(r=>r.account_id===a.id).sort((x,y)=>x.min_amount-y.min_amount);
  if(S.me.parent_id&&inn.length)return inn.map(r=>({min:+r.min_amount,max:nv(r.max_amount),p:nv(r[pk(cu)])}));
@@ -5157,24 +5227,28 @@ function card(a){
  ${S.prefsOK?`<button class="act pin" data-a="pin" data-v="${a.id}" type="button">${ico(I.pin)}<span class="al">${a.pin?'Quitar':'Fijar'}</span></button>`:''}
  <div class="row two" data-a="open" data-v="${a.id}" tabindex="0" style="--c:var(--pos);--t1:${c.t}"><div class="info">
  <div class="top"><div class="name">${a.pin?ico(I.pin).replace('<svg','<svg class="pinic"'):''}${esc(a.type)}</div><div class="tr">${S.prefsOK?btn('note',ico(I.pen,2.6),a.id,'key pen','aria-label="Mi nota"'):''}${btn('state','',a.id,'sw2 swst'+(a.on?' on':''),`role="switch" aria-checked="${a.on}" aria-label="Cuenta ${a.on?'activa':'inactiva'}"`)}</div></div>
- <div class="sub2 l2">${flag(a)}<div class="num">${esc(a.pub)}</div><span class="l2r">${a.on?'':'<span class="fullb" style="margin:0">INACTIVA</span>'}${S.prefsOK?(a.note?btn('note','Nota',a.id,'nchip'):'<span class="nchip none">Sin nota</span>'):''}</span></div>
+ <div class="sub2 l2">${flag(a)}<div class="num">${esc(a.pub)}</div><span class="l2r">${a.on?(S.paused[a.id]?'<span class="fullb" style="margin:0">PAUSADA</span>':''):'<span class="fullb" style="margin:0">INACTIVA</span>'}${S.prefsOK?(a.note?btn('note','Nota',a.id,'nchip'):'<span class="nchip none">Sin nota</span>'):''}</span></div>
  <div class="pstrip one">${btn('toPrecios',`<b>${b&&b.p!=null?fa(b.p):'—'}</b><small>${pcur(a)}</small>`,a.id,'pbox pm','aria-label="Precio"')}</div></div></div></div>`;
 }
 function cuentas(){
  const l=S.accounts.filter(a=>(estado==='todas'||a.on===(estado==='disp'))&&(!tipo||a.type===tipo)).sort((a,b)=>(b.pin-a.pin)||a.type.localeCompare(b.type)||a.pub.localeCompare(b.pub));
- return l.map(card).join('')||`<div class="empty"><b>${S.accounts.length?'Sin cuentas en este estado':'Aún no tienes cuentas'}</b>${S.accounts.length?'Cambia el filtro para ver las demás.':'Cuando el dueño te habilite una cuenta aparecerá aquí.'}</div>`;
+ const fuera=S.me.is_available===false,
+  bar=`<div class="tg2" style="margin:0 0 12px"><div><b>Modo fuera de línea</b><small>${fuera?'Activo: no recibes envíos nuevos. Los que ya tienes siguen igual.':'Actívalo para no recibir envíos nuevos. Los que ya tienes siguen igual.'}</small></div>${btn('offline','','','sw2'+(fuera?' on':''),`role="switch" aria-checked="${fuera}" aria-label="Modo fuera de línea"`)}</div>`;
+ return bar+(l.map(card).join('')||`<div class="empty"><b>${S.accounts.length?'Sin cuentas en este estado':'Aún no tienes cuentas'}</b>${S.accounts.length?'Cambia el filtro para ver las demás.':'Cuando el dueño te habilite una cuenta aparecerá aquí.'}</div>`);
 }
 function precios(){
  const sup=S.me.parent_id?'Tu gestor te da':'DC te da',hasS=direct().length>0;
  const body=S.accounts.slice().sort((a,b)=>a.type.localeCompare(b.type)).map(a=>{
-  const cu=pcur(a),rg=baseRanges(a,cu);
+  const cu=pcur(a),cc=ccu(a),calc=cc!==cu,rg=baseRanges(a,cu);
   return `<div class="pcc"><div class="pch"><div class="pn">${flag(a)}<span><b>${esc(a.type)}</b></span></div><span class="pid">…${esc(a.pub.slice(-8))}</span></div>
  <div class="mtab">${['CUP','USDT','USD'].map(m=>`<div class="mcol">${btn('pcur',m,a.id+'|'+m,'key'+(m===cu?' on':''),(a.pay.includes(m)?'':'disabled aria-disabled="true"')+` aria-pressed="${m===cu}"`)}</div>`).join('')}</div>
+ <div class="lbl rgl">${paud==='cli'?'Tú pagas al cliente en':'Tú pagas al gestor en'}</div><div class="mtab">${['CUP','USDT','USD'].map(m=>`<div class="mcol">${btn('ccur',m,a.id+'|'+m,'key'+(m===cc?' on':''),`aria-pressed="${m===cc}"`)}</div>`).join('')}</div>
+ ${calc?`<div class="xrb"><span>1 USDT =</span><input class="xr" inputmode="decimal" value="${esc(S.xrMan)}" placeholder="Tasa" aria-label="Tasa: CUP por 1 USDT"><span>CUP</span></div><div class="cap">Solo cálculo: no se guarda ni cambia lo que cobran tus clientes. USD cuenta igual que 1 USDT.</div>`:''}
  <div class="lbl rgl">Rangos de precio por remesa</div><div class="prh"><span>Desde</span><span>Hasta</span><span>${sup}</span><span class="mine">${paud==='cli'?'Tú al cliente':'Tú al gestor'}</span></div>
- ${rg.map((r,i)=>{const mv=priceAt(a,paud,r.min,cu);return `<div class="prr"><input value="${r.min}" disabled aria-label="Desde"><input value="${r.max==null?'':r.max}" placeholder="∞" disabled aria-label="Hasta"><div class="dcp" aria-label="Precio de arriba">${r.p==null?'—':fa(r.p)}</div> <input class="myp" id="p-${a.id}-${i}" data-dc="${r.p==null?0:r.p}" data-cur="${cu}" inputmode="decimal" value="${mv==null?'':mv}" ${r.p==null?'disabled':''} placeholder="${r.p==null?'':fa(r.p)}" aria-label="${paud==='cli'?'Precio que das al cliente':'Precio que das al gestor'} en ${cu}"></div><div class="cap gcc" id="m-${a.id}-${i}">${mv==null||r.p==null?'Aún no pones precio en este tramo':'Tu ganancia: <b>'+fa(r.p-mv)+'</b> '+cu+' por unidad'}</div>`}).join('')}
- ${btn('saveP','Guardar',a.id,'key rgadd')}</div>`}).join('');
+ ${rg.map((r,i)=>{if(calc){const cid='c-'+a.id+'-'+i,vv=cv[cid]||'',rs=r.p==null?{h:'Aún no hay precio arriba en este tramo',bad:false}:calcRes(r.p,num(vv),cu,cc);return `<div class="prr"><input value="${r.min}" disabled aria-label="Desde"><input value="${r.max==null?'':r.max}" placeholder="∞" disabled aria-label="Hasta"><div class="dcp" aria-label="Precio de arriba">${r.p==null?'—':fa(r.p)}</div> <input class="myp calc${rs.bad?' bad':''}" id="${cid}" data-dc="${r.p==null?0:r.p}" data-cur="${cc}" data-dcc="${cu}" inputmode="decimal" value="${esc(vv)}" ${r.p==null?'disabled':''} aria-label="Precio que das en ${cc} (solo cálculo)"></div><div class="cap gcc${rs.bad?' bad':''}" id="m-${a.id}-${i}">${rs.h}</div>`}const mv=priceAt(a,paud,r.min,cu);return `<div class="prr"><input value="${r.min}" disabled aria-label="Desde"><input value="${r.max==null?'':r.max}" placeholder="∞" disabled aria-label="Hasta"><div class="dcp" aria-label="Precio de arriba">${r.p==null?'—':fa(r.p)}</div> <input class="myp" id="p-${a.id}-${i}" data-dc="${r.p==null?0:r.p}" data-cur="${cu}" inputmode="decimal" value="${mv==null?'':mv}" ${r.p==null?'disabled':''} placeholder="${r.p==null?'':fa(r.p)}" aria-label="${paud==='cli'?'Precio que das al cliente':'Precio que das al gestor'} en ${cu}"></div><div class="cap gcc" id="m-${a.id}-${i}">${mv==null||r.p==null?'Aún no pones precio en este tramo':'Tu ganancia: <b>'+fa(r.p-mv)+'</b> '+cu+' por unidad'}</div>`}).join('')}
+ ${calc?'':btn('saveP','Guardar',a.id,'key rgadd')}</div>`}).join('');
  return `<div id="hTasas"><button class="phd" data-a="pinfo" type="button" aria-expanded="${pinfo}"><span>Precios por cuenta</span>${ico(I.down)}</button>
- <div class="cap pinfo" ${pinfo?'':'hidden'}>En la columna «${sup}» ves lo que te da ${S.me.parent_id?'tu gestor':'el dueño de la cuenta'}. En la columna verde escribe el precio que das tú, en la moneda que elijas, por 1 unidad en cada tramo. Debe ser igual o menor; la diferencia es tu ganancia. Solo afecta a envíos nuevos. Tope por envío: ${fa(S.maxUsd)} USD o equivalente.</div>
+ <div class="cap pinfo" ${pinfo?'':'hidden'}>En la columna «${sup}» ves lo que te da ${S.me.parent_id?'tu gestor':'el dueño de la cuenta'}. En la columna verde escribe el precio que das tú, en la moneda que elijas, por 1 unidad en cada tramo. Debe ser igual o menor; la diferencia es tu ganancia. Solo afecta a envíos nuevos. Si eliges otra moneda en «Tú pagas…», se activa un modo de cálculo que no se guarda. Tope por envío: ${fa(S.maxUsd)} USD o equivalente.</div>
  <div class="tabs t2">${btn('paud','Para clientes','cli','key'+(paud==='cli'?' on':''))}${btn('paud','Para mis gestores','gc2','key'+(paud==='gc2'?' on':''))}</div>
  <div class="ptab">${!S.accounts.length?'<div class="empty"><b>Sin cuentas</b>No hay cuentas para poner precio.</div>':(paud==='gc2'&&!hasS)?'<div class="empty"><b>Aún no tienes gestores</b>Invita a un gestor para poder ponerle precio.</div>':body}</div></div>`;
 }
@@ -5248,6 +5322,7 @@ function account(){
  const c=meta(a),all=byAcc(a.id),no=all.filter(open_),mine=all.filter(pend),give=cu=>fa(mine.filter(s=>s.give.c===cu).reduce((x,s)=>x+s.give.a,0));
  return[a.type,`<div class="acard${c.fl==='eu'?' s-eu':''}" style="--t1:${c.t}">${S.prefsOK?btn('note',ico(I.pen,2.6),a.id,'key eb','aria-label="Mi nota"'):''}${btn('big',ico(big?I.com:I.exp),'','key xb','aria-label="Expandir"')}<div class="ah">${flag(a)}<div class="info"><div class="name">${esc(a.type)}</div><span class="st" style="--c:var(${a.on?'--pos':'--bad'})">${a.on?'Disponible':'No disponible'}</span></div></div><div class="anum">${esc(a.pub)}</div>
  ${big?`${a.holder?`<div class="ar"><span>Titular</span><b>${esc(a.holder)}</b></div>`:''}${a.note?`<div class="ar"><span>Nota</span><b>${esc(a.note)}</b></div>`:''}<div class="acts">${btn('copy','Copiar número',a.pub)}${S.trusted&&a.on?btn('off','Desactivar',a.id):''}${S.high&&a.on?btn('block','Bloquear',a.id,'key danger'):''}</div>`:''}</div>
+ ${S.pausOK&&a.on?`<div class="tg2" style="margin:12px 0"><div><b>No trabajar esta cuenta</b><small>${S.paused[a.id]?'Pausada: no recibes envíos nuevos en esta cuenta':'Actívalo si no quieres recibir envíos nuevos aquí'}</small></div>${btn('pause','',a.id,'sw2'+(S.paused[a.id]?' on':''),`role="switch" aria-checked="${!!S.paused[a.id]}" aria-label="No trabajar esta cuenta"`)}</div>`:''}
  ${direct().length&&a.on?`<div class="tg2" style="margin:12px 0"><div><b>Habilitada para mis gestores</b><small>Tus gestores directos pueden usar esta cuenta</small></div>${btn('share','',a.id,'sw2'+(a.shared?' on':''),`role="switch" aria-checked="${a.shared}" aria-label="Habilitada para mis gestores"`)}</div>`:''}
  <div class="tpay"><div class="lbl" style="margin:0 0 8px">Por entregar · ${mine.length} remesas · ${no.length} abiertas</div><div class="tg"><div><span>CUP</span><b>${give('CUP')}</b></div><div><span>USDT</span><b>${give('USDT')}</b></div><div><span>USD</span><b>${give('USD')}</b></div></div></div>
  <div class="lbl">Historial de remesas</div>
@@ -5289,7 +5364,7 @@ function render(){
  if(!S.ready){$('#lista').innerHTML='<div class="empty"><b>Cargando…</b></div>';return}
  const n=S.accounts.length,disp=S.accounts.filter(a=>a.on).length,home=view==='cuentas';
  window.vistaPre=view==='precios';window.vistaBal=view==='balance';window.vistaGes=view==='gestores';
- $('#resumen').textContent=`${n} cuentas · ${disp} disponibles${navigator.onLine?'':' · sin conexión'}`;
+ $('#resumen').textContent=`${n} cuentas · ${disp} disponibles${S.me.is_available===false?' · fuera de línea':''}${navigator.onLine?'':' · sin conexión'}`;
  $('#bAvatar').innerHTML=avInner();$('#bBack').hidden=home;
  const nav=(v,l,d)=>btn('view',ico(d,2.6)+l,v,'key pbtn'+(view===v?' on':''));
  const sc=$('#filtros').scrollLeft;
@@ -5333,9 +5408,10 @@ const A={
  state:v=>{const a=accOf(v);
   if(!a.on){toast('Cuenta desactivada. Solo el dueño puede activarla');return false}
   if(!S.trusted){toast('Cuenta activa. Solo el dueño puede desactivarla');return false}
-  if(offAsk.id===v&&Date.now()-offAsk.t<4000){offAsk={id:'',t:0};return A.off(v)}
-  offAsk={id:v,t:Date.now()};toast('Toca otra vez para desactivar la cuenta');return false},
+  return A.off(v)},
  off:v=>{if(busy||needNet())return false;return act(dbRpc('worker_deactivate_account',{p_account:v}),'Cuenta desactivada')},
+ offline:()=>{if(busy||needNet())return false;const fuera=S.me.is_available===false;return act(dbRpc('worker_set_my_availability',{p_available:fuera}),fuera?'Estás en línea':'Estás fuera de línea')},
+ pause:v=>{if(busy||needNet())return false;const p=!!S.paused[v];return act(dbRpc('worker_set_account_paused',{p_account:v,p_paused:!p}),p?'Cuenta reanudada':'Cuenta pausada: no recibes envíos nuevos en ella')},
  block:(v,el)=>{if(busy||needNet())return false;if(!el.dataset.sure){el.dataset.sure=1;el.textContent='¿Seguro?';return false}
   const r=window.prompt('Motivo del bloqueo (mínimo 5 letras)');if(!r||r.trim().length<5){toast('Escribe el motivo para bloquear');return false}
   return act(dbRpc('worker_block_account',{p_account:v,p_reason:r.trim()}),'Cuenta bloqueada. La administración interviene')},
@@ -5346,6 +5422,7 @@ const A={
   const ds=direct();if(!ds.length){toast('Aún no tienes gestores');return false}
   return act(Promise.all(ds.map(s=>dbRpc('worker_set_downline_prices',{p_sub:s.id,p_account:a.id,p_rows:rows}))),'Precios guardados')},
  pcur:v=>{const[i,c]=v.split('|');pcs[i]=c},
+ ccur:v=>{const[i,c]=v.split('|');ccs[i]=c},
  pay:v=>{if(busy||needNet())return false;const a=num(document.getElementById('pay-'+v).value),d=debtOf(v);if(!(a>0&&a<=d)){toast('Escribe un monto entre 1 y la deuda');return false}
   return act(dbRpc('worker_pay_downline',{p_sub:v,p_currency:'CUP',p_amount:a,p_idempotency_key:uid4()}),'Pago registrado. Falta la otra parte')},
  confirm:v=>{if(busy||needNet())return false;return act(dbRpc('worker_confirm_payment',{p_payment:v}),'Pago confirmado')},
@@ -5368,7 +5445,7 @@ $('#ov15').addEventListener('click',e=>{if(e.target.id==='ov15'){A.back();render
 let swiped=false;
 document.addEventListener('click',e=>{if(swiped){swiped=false;return}const b=e.target.closest('[data-a]');if(!b)return;feedback();if(A[b.dataset.a](b.dataset.v,b)!==false)render()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-a]:not(button)'))e.target.click()});
-document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('myp')){const dc=+el.dataset.dc,v=num(el.value),ok=v>0&&v<=dc,c=document.getElementById('m-'+el.id.slice(2));el.classList.toggle('bad',!ok);if(c){c.classList.toggle('bad',!ok);c.innerHTML=ok?'Tu ganancia: <b>'+fa(dc-v)+'</b> '+el.dataset.cur+' por unidad':'No puede pasar el precio de arriba ('+fa(dc)+')'}}
+document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('xr')){S.xrMan=el.value;try{localStorage.setItem('gx_rate',el.value)}catch(x){}[].forEach.call(document.querySelectorAll('.xr'),i=>{if(i!==el)i.value=el.value});[].forEach.call(document.querySelectorAll('.myp.calc'),calcUpdate);return}if(el.classList&&el.classList.contains('myp')&&el.classList.contains('calc')){calcUpdate(el);return}if(el.classList&&el.classList.contains('myp')){const dc=+el.dataset.dc,v=num(el.value),ok=v>0&&v<=dc,c=document.getElementById('m-'+el.id.slice(2));el.classList.toggle('bad',!ok);if(c){c.classList.toggle('bad',!ok);c.innerHTML=ok?'Tu ganancia: <b>'+fa(dc-v)+'</b> '+el.dataset.cur+' por unidad':'No puede pasar el precio de arriba ('+fa(dc)+')'}}
  if(e.target.id==='q'){q=e.target.value;$('#hist').innerHTML=histHTML(byAcc(acc))}});
 document.addEventListener('change',e=>{if(e.target.id!=='photo'||!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]),im=new Image();
  im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(u);if(setPhoto(c.toDataURL('image/jpeg',.85))){stack=stack.filter(x=>x.n!==15);render()}};
@@ -5424,7 +5501,7 @@ function doBack(ov){
   if(ov){var x=ov.querySelector('.x');if(x)x.click();else ov.hidden=true}
   else{var b=document.getElementById('bBack');if(b)b.click()}
 }
-var T=null;
+var T=null,DROID=/Android/i.test(navigator.userAgent);
 document.addEventListener('touchstart',function(e){
   if(e.touches.length!==1){T=null;return}
   if(lastAn){try{lastAn.cancel()}catch(x){}lastAn=null}
@@ -5469,7 +5546,7 @@ document.addEventListener('touchmove',function(e){
     var v=(t.clientX-T.lx)/Math.max(1,now-T.lt);T.vx=T.vx*.6+v*.4;T.lx=t.clientX;T.lt=now;T.hdx=dx*.92;
     T.hel.style.transform='translate3d('+T.hdx+'px,0,0)';
     if(T.ov)T.ov.style.opacity=String(1-Math.min(.5,Math.abs(dx)/window.innerWidth));
-  }else if(T.lock==='v')stretch(t.clientY);
+  }else if(T.lock==='v'&&!DROID)stretch(t.clientY);
 },{passive:true});
 function endT(){
   var s=T;T=null;if(!s)return;
@@ -5508,7 +5585,7 @@ DB.start();
 </script>
 <script type="text/plain" id="cliApp"><!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#050b1c">
 <title>Enviar remesa</title>
 
@@ -5518,7 +5595,7 @@ DB.start();
 @media (max-height:719px){:root{--h:42px}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0 auto;max-width:430px;min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;max-width:430px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:18px;padding:calc(20px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 button,input,textarea{font-family:inherit}
 h1,h2{margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 h1{font-size:22px}
@@ -5580,7 +5657,7 @@ body:has(.ov:not([hidden])) .addbar .key.primary:not(:active){background:var(--k
 /* ventana */
 .ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,8,22,.78)}
 .ov[hidden]{display:none}
-.sheet{width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px rgb(var(--bk));animation:sheetIn .18s ease-out}
+.sheet{width:100%;max-width:430px;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border:1.5px solid rgba(170,200,255,.45);border-bottom:0;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#26386a,#1c2c58);box-shadow:inset 0 1px 0 rgba(170,200,255,.16),0 0 0 1px var(--g-hair),0 -10px 30px -10px rgb(var(--bk));animation:sheetIn .18s ease-out}
 
 /* tema Unión Europea: anillo de estrellas discreto sobre azul oscuro */
 :root{--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23f5c518' fill-opacity='.20' d='M60.0 10.5L61.8 15.5L67.1 15.7L62.9 19.0L64.4 24.1L60.0 21.1L55.6 24.1L57.1 19.0L52.9 15.7L58.2 15.5ZM81.0 16.1L82.8 21.1L88.1 21.3L83.9 24.6L85.4 29.7L81.0 26.7L76.6 29.7L78.1 24.6L73.9 21.3L79.2 21.1ZM96.4 31.5L98.2 36.5L103.5 36.7L99.3 40.0L100.8 45.1L96.4 42.1L92.0 45.1L93.4 40.0L89.2 36.7L94.6 36.5ZM102.0 52.5L103.8 57.5L109.1 57.7L104.9 61.0L106.4 66.1L102.0 63.1L97.6 66.1L99.1 61.0L94.9 57.7L100.2 57.5ZM96.4 73.5L98.2 78.5L103.5 78.7L99.3 82.0L100.8 87.1L96.4 84.1L92.0 87.1L93.4 82.0L89.2 78.7L94.6 78.5ZM81.0 88.9L82.8 93.9L88.1 94.1L83.9 97.3L85.4 102.4L81.0 99.5L76.6 102.4L78.1 97.3L73.9 94.1L79.2 93.9ZM60.0 94.5L61.8 99.5L67.1 99.7L62.9 103.0L64.4 108.1L60.0 105.1L55.6 108.1L57.1 103.0L52.9 99.7L58.2 99.5ZM39.0 88.9L40.8 93.9L46.1 94.1L41.9 97.3L43.4 102.4L39.0 99.5L34.6 102.4L36.1 97.3L31.9 94.1L37.2 93.9ZM23.6 73.5L25.4 78.5L30.8 78.7L26.6 82.0L28.0 87.1L23.6 84.1L19.2 87.1L20.7 82.0L16.5 78.7L21.8 78.5ZM18.0 52.5L19.8 57.5L25.1 57.7L20.9 61.0L22.4 66.1L18.0 63.1L13.6 66.1L15.1 61.0L10.9 57.7L16.2 57.5ZM23.6 31.5L25.4 36.5L30.8 36.7L26.6 40.0L28.0 45.1L23.6 42.1L19.2 45.1L20.7 40.0L16.5 36.7L21.8 36.5ZM39.0 16.1L40.8 21.1L46.1 21.3L41.9 24.6L43.4 29.7L39.0 26.7L34.6 29.7L36.1 24.6L31.9 21.3L37.2 21.1Z'/%3E%3C/svg%3E")}
@@ -6645,6 +6722,8 @@ header .hrow{display:flex;align-items:flex-start;justify-content:space-between;g
 .shtop #cl svg{width:22px;height:22px;stroke-width:3}
 body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .fld{margin-bottom:14px}
+.rcvs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.rcvs::-webkit-scrollbar{display:none}
+.rcv{flex:0 0 auto;text-align:left;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcv small{display:block;opacity:.7;font-size:11px;font-weight:600}
 .fld .lbl:first-child{margin-top:0}
 .kv b,.timer{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -6946,7 +7025,7 @@ const num=v=>String(v).trim()===''?NaN:Number(String(v).replace(/\s/g,'').replac
 const ST=[['pend','Pendiente de pago','#E0A23A'],['comp','Comprobante recibido','#7ea3ff'],['conf','Confirmado','#7ea3ff'],['ent','En entrega','#7ea3ff'],['hecho','Entregado','#3FC3A3']];
 const STX={rech:['rech','Rechazado','#E0574F'],venc:['venc','Vencido','#E0A23A']};
 let ref0='';try{ref0=(new URLSearchParams(location.search).get('ref')||'').toLowerCase()}catch(e){}
-let D={tab:'e',step:1,cur:null,busy:false,idem:'',f:{ref:ref0,m:'',cur:'',mt:'',mod:'',nom:'',tel:'',mun:'',dir:'',tar:'',tar2:'',id:''},pay:{file:null,fname:'',snd:'',tx:''},rules:{ver:null,body:'',ok:false,loaded:false},worker:null,wErr:'',mods:[],methods:[],q:{state:'',rec:'',err:''},list:[]};
+let D={recv:[],tab:'e',step:1,cur:null,busy:false,idem:'',f:{ref:ref0,m:'',cur:'',mt:'',mod:'',nom:'',tel:'',mun:'',dir:'',tar:'',tar2:'',id:''},pay:{file:null,fname:'',snd:'',tx:''},rules:{ver:null,body:'',ok:false,loaded:false},worker:null,wErr:'',mods:[],methods:[],q:{state:'',rec:'',err:''},list:[]};
 let S={theme:'dark',vib:true,snd:true,notif:true,name:'',user:'',tel:'',mail:'',av:'a0'},PH='';
 const DB={uid:'',urls:{},max:1500,known:false};
 
@@ -6980,7 +7059,7 @@ DB.start=async function(){
   await Promise.all([DB.loadList(),DB.loadRules()]);
   Promise.resolve(sb.from('platform_settings').select('max_usd_per_operation').limit(1)).then(x=>{if(x.data&&x.data[0]&&x.data[0].max_usd_per_operation)DB.max=+x.data[0].max_usd_per_operation}).catch(()=>{});
   if(!D.f.ref&&D.list.length)D.f.ref=D.list[0].who||'';
-  D.idem=uid4();DB.ready=true;render();refreshAv();
+  D.idem=uid4();DB.ready=true;render();refreshAv();loadRecv();
   if(D.f.ref)resolveW(true);
   setInterval(DB.tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)DB.tick()});
  }catch(e){if(e&&e.message==='role'){try{sb.auth.signOut()}catch(x){}DB.block('Esta cuenta no tiene el rol de cliente.')}else{try{console.error(e)}catch(x){}DB.block(dbMsg(e))}}
@@ -7025,7 +7104,7 @@ function viewE1(){const f=D.f,M=curMod();
  return sec(1,'Tu gestor',`<input class="in" data-k="ref" value="${esc(f.ref)}" placeholder="usuario" autocomplete="off" autocapitalize="off" maxlength="30"><div class="cap" id="wk" style="margin-top:8px">${wkTxt()}</div>`)
  +sec(2,'Forma de envío y monto',`<div id="methBox">${methHTML()}</div><div id="amtFld" style="margin-top:12px">`+fld('m','',f.cur?`Monto en ${f.cur}`:'Monto','')+`</div><div class="cap">Máximo ${DB.max} USD por envío (o su equivalente).</div>`)
  +sec(3,'Cómo lo recibe',`<div id="modsBox">${modsHTML()}</div><div class="recv"><div class="cap">El receptor recibirá</div><div class="big" id="rec">${recibe()}</div><div class="cap" id="qerr" style="color:var(--bad)">${esc(D.q.err)}</div></div>`,'rcb')
- +sec(4,'Datos del receptor',fld('nom','Nombre completo')+fld('tel','Teléfono','','tel')+fld('mun','Municipio')+fld('dir','Dirección')+`<div id="destBox">${dest}</div>`)
+ +sec(4,'Datos del receptor',`<div id="rcvWrap">${recvHTML()}</div>`+fld('nom','Nombre completo')+fld('tel','Teléfono','','tel')+fld('mun','Municipio')+fld('dir','Dirección')+`<div id="destBox">${dest}</div>`)
  +sec(5,'Reglas de pago',rl)
  +'<div class="note"><b>Importante:</b> después de crear el envío no se puede cancelar, solo abrir un reclamo.</div>'}
 function viewE2(){const e=D.cur,p=D.pay;
@@ -7071,6 +7150,37 @@ function quote(){clearTimeout(qT);const m=num(D.f.m);
  qT=setTimeout(async()=>{const KK=()=>D.f.m+'|'+D.f.cur+'|'+D.f.mt+'|'+D.f.mod+'|'+D.f.ref,k=KK();try{const r=await dbRpc('client_quote',{p_worker_username:D.f.ref.trim(),p_amount:m,p_send_currency:D.f.cur,p_modality:D.f.mod,p_account_type:D.f.mt});if(k!==KK())return;
    D.q={state:'ok',rec:r.receiver_amount==null?'—':nf(+r.receiver_amount)+' '+r.payout_currency,err:''}}catch(e){if(k!==KK())return;D.q={state:'err',rec:'',err:dbMsg(e)}}paintQ()},450)}
 
+/* ---------- destinatarios guardados (servidor + copia cifrada en este teléfono) ---------- */
+const RC={
+ open(){return new Promise((res,rej)=>{const q=indexedDB.open('remesas_destinatarios',1);q.onupgradeneeded=()=>{q.result.createObjectStore('k');q.result.createObjectStore('d')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+ async get(st,k){const d=await this.open();return new Promise((res,rej)=>{const r=d.transaction(st).objectStore(st).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ async put(st,k,v){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+ async del(st,k){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},
+ async key(uid){let k=await this.get('k',uid);if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await this.put('k',uid,k)}return k},
+ async save(uid,list){const k=await this.key(uid),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(list)));await this.put('d',uid,{iv,ct})},
+ async load(uid){const e=await this.get('d',uid);if(!e)return[];const k=await this.key(uid);try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.iv},k,e.ct)))}catch(x){return[]}},
+ async clear(uid){try{await this.del('d',uid);await this.del('k',uid)}catch(e){}}
+};
+const rKey=r=>String(r.full_name||'').trim().toLowerCase()+'|'+String(r.phone||'').replace(/\D/g,'');
+const rNorm=r=>({full_name:r.full_name||'',phone:r.phone||'',municipality:r.municipality||'',address:r.address||'',card_number:r.card_number||'',id_number:r.id_number||'',last_used:r.last_used||new Date().toISOString()});
+function mergeRecv(a,b){const m={};[].concat(b||[],a||[]).forEach(r=>{const n=rNorm(r);if(!n.full_name)return;const k=rKey(n),o=m[k];if(!o||Date.parse(n.last_used)>=Date.parse(o.last_used))m[k]=Object.assign({},o||{},n);else m[k]=Object.assign({},n,o)});
+ return Object.values(m).sort((x,y)=>Date.parse(y.last_used)-Date.parse(x.last_used)).slice(0,50)}
+function recvHTML(){const l=D.recv||[];if(!l.length)return '';
+ return `<div class="cap" style="margin:0 0 8px">Destinatarios guardados</div><div class="rcvs">${l.map((r,i)=>`<button type="button" class="key sm rcv" data-rcv="${i}">${esc(r.full_name)}<small>${esc(r.phone||r.municipality||'')}</small></button>`).join('')}</div><div class="cap" style="margin:4px 0 12px">Toca uno para rellenar sus datos.</div>`}
+function paintRecv(){const w=$('#rcvWrap');if(w)w.innerHTML=recvHTML()}
+async function loadRecv(){
+ try{D.recv=mergeRecv(await RC.load(DB.uid),[]);paintRecv()}catch(e){}
+ try{if(navigator.onLine){const r=await dbRpc('client_list_my_receivers',{p_limit:30});D.recv=mergeRecv((r&&r.receivers)||[],D.recv);paintRecv();try{await RC.save(DB.uid,D.recv)}catch(e){}}}catch(e){}
+}
+async function rememberRecv(f){
+ D.recv=mergeRecv([{full_name:f.nom.trim(),phone:f.tel.trim(),municipality:f.mun.trim(),address:f.dir.trim(),card_number:(f.tar||'').replace(/[\s-]/g,''),id_number:(f.id||'').trim(),last_used:new Date().toISOString()}],D.recv);
+ try{await RC.save(DB.uid,D.recv)}catch(e){}
+}
+function fillRecv(i){const r=(D.recv||[])[i];if(!r)return;
+ Object.assign(D.f,{nom:r.full_name||'',tel:r.phone||'',mun:r.municipality||'',dir:r.address||'',tar:r.card_number||'',tar2:r.card_number||'',id:r.id_number||''});
+ render();toast('Datos del destinatario rellenados')}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rcv]');if(b)fillRecv(+b.dataset.rcv)});
+
 /* ---------- crear envío, pagar, reactivar ---------- */
 async function crear(){const f=D.f,M=curMod(),m=num(f.m);
  if(D.busy||!navigator.onLine)return toast(D.busy?'Un momento…':'Sin conexión. Conéctate para continuar');
@@ -7084,7 +7194,7 @@ async function crear(){const f=D.f,M=curMod(),m=num(f.m);
  D.busy=true;render();
  try{const r=await dbRpc('client_create_order',{p_worker_username:f.ref.trim(),p_amount:m,p_send_currency:f.cur,p_modality:M.code,p_receiver:{full_name:f.nom.trim(),phone:f.tel.trim(),municipality:f.mun.trim(),address:f.dir.trim(),card_number:f.tar,card_number_confirm:f.tar2,id_number:f.id.trim()},p_rules_version:D.rules.ver,p_idempotency_key:D.idem,p_account_type:f.mt});
   await DB.loadList();D.cur=D.list.find(x=>x.id===r.operation_id)||mapOp(Object.assign({id:r.operation_id,external_ref:null},r));
-  D.idem=uid4();D.pay={file:null,fname:'',snd:'',tx:''};D.step=2}
+  D.idem=uid4();D.pay={file:null,fname:'',snd:'',tx:''};D.step=2;try{rememberRecv(f)}catch(x){}}
  catch(e){dbFail(e)}
  D.busy=false;render()}
 async function enviar(){const e=D.cur,p=D.pay;
@@ -7220,7 +7330,7 @@ else if(a==='pw'){if(D.busy||!navigator.onLine)return toast('Sin conexión');con
  if(!c)return toast('Escribe tu contraseña actual');if(n.length<6)return toast('La nueva contraseña necesita al menos 6 caracteres');if(n!==r)return toast('Las contraseñas nuevas no coinciden');
  busy((async()=>{const x=await sb.auth.signInWithPassword({email:S.mail,password:c});if(x.error)throw new Error('La contraseña actual no es correcta');const u=await sb.auth.updateUser({password:n});if(u.error)throw u.error;
   sh.querySelectorAll('[data-pw]').forEach(i=>i.value='');toast('Contraseña actualizada')})().catch(dbFail))}
-else if(a==='out'){sb.auth.signOut().then(()=>location.reload())}
+else if(a==='out'){RC.clear(DB.uid).finally(()=>sb.auth.signOut().then(()=>location.reload()))}
 });
 $('#gf').addEventListener('change',function(){const f=this.files&&this.files[0];this.value='';if(!f)return;if(D.busy||!navigator.onLine)return toast('Sin conexión');const r=new FileReader();
 r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),n=256,s=Math.min(im.width,im.height);c.width=c.height=n;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);const d=c.toDataURL('image/jpeg',.85);
@@ -7387,19 +7497,19 @@ document.addEventListener('input',function(ev){if(ev.target.classList&&ev.target
 function abrirDueno(){
   var t=document.getElementById('dcApp').textContent
     .replace(/<\\!--/g,'<!--').replace(/<\\script/g,'<script').replace(/<\\\/script/g,'</script');
-  document.open();document.write(t);document.close();
+  document.open();document.write(window.__pwaInyecta(t));document.close();
 }
 /* interfaz del gestor: bloque #gdcApp, misma forma que la del dueño */
 function abrirGestor(){
   var t=document.getElementById('gdcApp').textContent
     .replace(/<\\!--/g,'<!--').replace(/<\\script/g,'<script').replace(/<\\\/script/g,'</script');
-  document.open();document.write(t);document.close();
+  document.open();document.write(window.__pwaInyecta(t));document.close();
 }
 /* interfaz del cliente: bloque #cliApp */
 function abrirCliente(){
   var t=document.getElementById('cliApp').textContent
     .replace(/<\\!--/g,'<!--').replace(/<\\script/g,'<script').replace(/<\\\/script/g,'</script');
-  document.open();document.write(t);document.close();
+  document.open();document.write(window.__pwaInyecta(t));document.close();
 }
 function entrar(p,nuevo){
   var rol=ROLMAP[p.role]||p.role,d=DESTINOS[rol];
@@ -7526,15 +7636,30 @@ setInterval(function(){if(!document.hidden&&!$('#vInicio').hidden)go()},3000);
 })();
 
 /* ---- al abrir: si ya había sesión, seguir ---- */
+/* MODO PRUEBA (temporal): entra solo como el gestor de prueba, sin pedir el inicio de sesión.
+   Para volver al inicio de sesión normal pon MODO_PRUEBA=false (o abre la página con #normal al final). */
+var MODO_PRUEBA=false,PRUEBA={email:'',pass:''};
+if(/normal/.test(location.hash+location.search))MODO_PRUEBA=false;
 ir('inicio');
 sb.auth.getSession().then(function(r){
-  var ses=r.data&&r.data.session;if(!ses)return;
+  var ses=r.data&&r.data.session;
   var h='';try{h=localStorage.getItem('dc_rol')}catch(e){}
+  if(MODO_PRUEBA){
+    if(ses&&ses.user&&ses.user.email===PRUEBA.email){
+      if(h==='worker'){abrirGestor();return}
+      return seguir(ses.user,false);
+    }
+    return sb.auth.signInWithPassword({email:PRUEBA.email,password:PRUEBA.pass}).then(function(x){
+      if(x.error)throw x.error;
+      return seguir(x.data.user,false);
+    });
+  }
+  if(!ses)return;
   if(h==='owner'){abrirDueno();return}
   if(h==='worker'){abrirGestor();return}
   if(h==='client'){abrirCliente();return}
   return seguir(ses.user,false);
-}).catch(function(){ir('inicio')});
+}).catch(function(e){ir('inicio');if(MODO_PRUEBA)toast(msgErr(e))});
 })();
 </script>
 </body>
